@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+# OSMnx / Overpass cache (тысячи JSON, не для Git)
+cache/
+
+# Слишком большие исходники (см. SETUP.md — куда положить data.parquet)
+**/data.parquet
+Датасеты/**/data.parquet
+
+# Тяжёлые артефакты (пересобираются скриптами)
+outputs/chk02_osm_gdfs.pkl
+outputs/factor_layers_map.html
+
+# Временные / локальные
+*.log
+.pytest_cache/

@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Карта локаций по data2.xlsx (H3)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; max-width: 960px; }
+    .warn { background: #fff8e6; border-left: 4px solid #dd6b20; padding: 12px 16px; margin: 16px 0; }
+    table.tbl { border-collapse: collapse; width: 100%; font-size: 0.82rem; margin-top: 8px; }
+    table.tbl th, table.tbl td { border: 1px solid #ddd; padding: 6px 8px; }
+    code { background: #f0f0f0; padding: 2px 5px; }
+  </style>
+</head>
+<body>
+  <h1>data2.xlsx — что внутри и где на карте</h1>
+  <div class="warn">
+    В <code>data2.xlsx</code> <strong>нет колонок широты/долготы банкоматов</strong> — только <code>h3_index</code> и транзакционные поля
+    (как в <code>data.parquet</code>). Поэтому на интерактивной карте показаны <strong>географические центры уникальных H3-ячеек</strong>
+    из листа <code>data</code> — это зоны активности, а не координаты конкретных банкоматов. Если появится файл с lat/lon банкоматов, его можно отрисовать отдельным слоём.
+  </div>
+  <p><strong>Интерактивная карта (отдельный файл):</strong> <a href="data2_h3_locations_map.html">data2_h3_locations_map.html</a></p>
+  
+    <h2>Лист <code>data</code></h2>
+    <p>Строк: 99,998; уникальных <code>h3_index</code>: 1,567</p>
+    <p>Колонки: h3_index, customer_id, datetime_id, count, sum, avg, min, max, std, count_distinct, mcc_code</p>
+    <table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>h3_index</th>
+      <th>customer_id</th>
+      <th>datetime_id</th>
+      <th>count</th>
+      <th>sum</th>
+      <th>avg</th>
+      <th>min</th>
+      <th>max</th>
+      <th>std</th>
+      <th>count_distinct</th>
+      <th>mcc_code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>8911aa7a6d3ffff</td>
+      <td>107</td>
+      <td>3</td>
+      <td>4</td>
+      <td>3630.75</td>
+      <td>907.687500</td>
+      <td>423.00</td>
+      <td>1825.92</td>
+      <td>640.259256</td>
+      <td>2</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <td>8911aa70437ffff</td>
+      <td>435</td>
+      <td>2</td>
+      <td>1</td>
+      <td>1092.00</td>
+      <td>1092.000000</td>
+      <td>1092.00</td>
+      <td>1092.00</td>
+      <td></td>
+      <td>1</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <td>8911aa7a963ffff</td>
+      <td>703</td>
+      <td>3</td>
+      <td>1</td>
+      <td>176.88</td>
+      <td>176.880000</td>
+      <td>176.88</td>
+      <td>176.88</td>
+      <td></td>
+      <td>1</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <td>8911aa71563ffff</td>
+      <td>735</td>
+      <td>3</td>
+      <td>1</td>
+      <td>800.72</td>
+      <td>800.720000</td>
+      <td>800.72</td>
+      <td>800.72</td>
+      <td></td>
+      <td>1</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>8911aa70b97ffff</td>
+      <td>780</td>
+      <td>2</td>
+      <td>1</td>
+      <td>539.99</td>
+      <td>539.990000</td>
+      <td>539.99</td>
+      <td>539.99</td>
+      <td></td>
+      <td>1</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>8911aa4cd0fffff</td>
+      <td>792</td>
+      <td>1</td>
+      <td>17</td>
+      <td>3596.63</td>
+      <td>211.566471</td>
+      <td>69.99</td>
+      <td>770.80</td>
+      <td>185.684827</td>
+      <td>6</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <td>8911aa7a517ffff</td>
+      <td>1024</td>
+      <td>2</td>
+      <td>2</td>
+      <td>645.43</td>
+      <td>322.715000</td>
+      <td>164.00</td>
+      <td>481.43</td>
+      <td>224.456906</td>
+      <td>2</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <td>8911aa7b54fffff</td>
+      <td>1051</td>
+      <td>3</td>
+      <td>5</td>
+      <td>1417.00</td>
+      <td>283.400000</td>
+      <td>149.00</td>
+      <td>480.00</td>
+      <td>166.316866</td>
+      <td>3</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>8911aa78127ffff</td>
+      <td>1059</td>
+      <td>2</td>
+      <td>1</td>
+      <td>1000.00</td>
+      <td>1000.000000</td>
+      <td>1000.00</td>
+      <td>1000.00</td>
+      <td></td>
+      <td>1</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>8911aa7aab3ffff</td>
+      <td>1249</td>
+      <td>2</td>
+      <td>1</td>
+      <td>100.00</td>
+      <td>100.000000</td>
+      <td>100.00</td>
+      <td>100.00</td>
+      <td></td>
+      <td>1</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>8911aa7a117ffff</td>
+      <td>1270</td>
+      <td>1</td>
+      <td>5</td>
+      <td>982.90</td>
+      <td>196.580000</td>
+      <td>119.00</td>
+      <td>263.00</td>
+      <td>66.675948</td>
+      <td>3</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <td>8911aa615b7ffff</td>
+      <td>1320</td>
+      <td>1</td>
+      <td>2</td>
+      <td>800.00</td>
+      <td>400.000000</td>
+      <td>400.00</td>
+      <td>400.00</td>
+      <td>0.000000</td>
+      <td>1</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <td>8911aa73683ffff</td>
+      <td>1442</td>
+      <td>3</td>
+      <td>13</td>
+      <td>3951.11</td>
+      <td>303.931538</td>
+      <td>48.90</td>
+      <td>709.54</td>
+      <td>209.857917</td>
+      <td>7</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <td>8911aa44e33ffff</td>
+      <td>1459</td>
+      <td>3</td>
+      <td>1</td>
+      <td>500.00</td>
+      <td>500.000000</td>
+      <td>500.00</td>
+      <td>500.00</td>
+      <td></td>
+      <td>1</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>8911aa7a117ffff</td>
+      <td>1852</td>
+      <td>1</td>
+      <td>14</td>
+      <td>3906.50</td>
+      <td>279.035714</td>
+      <td>80.00</td>
+      <td>555.00</td>
+      <td>133.581791</td>
+      <td>6</td>
+      <td>8</td>
+    </tr>
+  </tbody>
+</table>
+    <h2>Лист <code>target</code></h2>
+    <p>Строк: 51,600</p>
+    <p>Колонки: h3_index, customer_id</p>
+    <table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>h3_index</th>
+      <th>customer_id</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>8911aa70b97ffff</td>
+      <td>60350</td>
+    </tr>
+    <tr>
+      <td>891181b69abffff</td>
+      <td>29437</td>
+    </tr>
+    <tr>
+      <td>8911aa44c2bffff</td>
+      <td>2641</td>
+    </tr>
+    <tr>
+      <td>8911aa7832bffff</td>
+      <td>18276</td>
+    </tr>
+    <tr>
+      <td>8911aa61cb7ffff</td>
+      <td>23480</td>
+    </tr>
+    <tr>
+      <td>8911aa6a04bffff</td>
+      <td>67599</td>
+    </tr>
+    <tr>
+      <td>8911aa6a04bffff</td>
+      <td>42398</td>
+    </tr>
+    <tr>
+      <td>8911aa00277ffff</td>
+      <td>20912</td>
+    </tr>
+    <tr>
+      <td>8911aa40b13ffff</td>
+      <td>33758</td>
+    </tr>
+    <tr>
+      <td>8911aa7b5a7ffff</td>
+      <td>45923</td>
+    </tr>
+    <tr>
+      <td>8911aa70437ffff</td>
+      <td>32709</td>
+    </tr>
+    <tr>
+      <td>8911aa70437ffff</td>
+      <td>29059</td>
+    </tr>
+    <tr>
+      <td>8911aa70437ffff</td>
+      <td>96542</td>
+    </tr>
+    <tr>
+      <td>8911aa7808bffff</td>
+      <td>5049</td>
+    </tr>
+    <tr>
+      <td>8911aa7808bffff</td>
+      <td>17659</td>
+    </tr>
+  </tbody>
+</table>
+    
+  <p style="margin-top:2rem;font-size:0.85rem;color:#666;">Сгенерировано scripts/build_data_html_reports.py</p>
+</body>
+</html>
